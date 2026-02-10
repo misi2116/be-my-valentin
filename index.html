@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Be my Valentín 💙</title>
+
+  <style>
+    body {
+      background-color: #ffe6f0;
+      text-align: center;
+      font-family: Arial;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #yes {
+      background-color: #4da6ff;
+      color: white;
+    }
+
+    #no {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 30px;
+      animation: fall 4s linear;
+    }
+
+    @keyframes fall {
+      0% {
+        top: -50px;
+        opacity: 1;
+      }
+      100% {
+        top: 100vh;
+        opacity: 0;
+      }
+    }
+
+    #sticker {
+      width: 150px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>💙 ¿Quieres ser mi Valentín? 💙</h1>
+
+  <!-- STICKER -->
+  <img id="sticker" src="sticker.png" alt="Sticker">
+
+  <br><br>
+
+  <button id="yes" onclick="startHearts()">Sí, quiero 🥰</button>
+  <button id="no" onmouseover="moveNo()">No 😢</button>
+
+  <script>
+    let heartInterval;
+
+    function createHeart() {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💙";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+
+    function startHearts() {
+      if (!heartInterval) {
+        heartInterval = setInterval(createHeart, 200);
+        alert("Espero no hayas intentado darle al no, amor mío 💙");
+      }
+    }
+
+    function moveNo() {
+      let noButton = document.getElementById("no");
+      let x = Math.random() * (window.innerWidth - 100);
+      let y = Math.random() * (window.innerHeight - 100);
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
